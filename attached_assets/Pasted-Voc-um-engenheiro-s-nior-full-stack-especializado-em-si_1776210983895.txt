@@ -1,0 +1,62 @@
+Você é um engenheiro sênior full-stack especializado em sites de concessionárias de luxo.
+
+Crie um projeto Next.js 15 (App Router) completo, production-ready, com o seguinte:
+
+O PDF anexado ("All Motors - Site Project (1).pdf") é apenas a apresentação de vendas. Use-o SOMENTE como referência de TIPO de experiência que queremos entregar: 
+- Tema dark premium com vermelho neon e detalhes metálicos
+- Interface cinematográfica com Framer Motion (transições fluidas, micro-interações, scroll hero 3D)
+- Agente consultivo de IA 24/7
+- Estoque dinâmico em tempo real
+- Funil de vendas via WhatsApp
+- Visual Edit seguro para o time de marketing
+- Experiência de luxo imersiva (nada de site amador)
+
+CONTEÚDO DEVERÁ SER 100% BASEADO NO SITE ATUAL DA ALL MOTORS:
+- Pegue todos os textos, contatos e informações do site https://www.allmotors.com.br/
+- Popule o catálogo com os 24 carros reais extraídos do estoque (use os dados abaixo):
+
+1. BMW M3 Competition 2024 - R$ 669.000 - 8.000 km - Cinza - Gasolina - Automático 8 marchas
+2. Cadillac Escalade Premium Luxury 2025 - R$ 1.680.000 - 350 km - Preta - Gasolina - Automático 10 marchas
+3. Ferrari F8 Spider 2022 - R$ 3.750.000 - 7.900 km - Vermelha - Gasolina - F1 7 marchas
+4. Ferrari Purosangue 2025/2026 - R$ 7.800.000 - 980 km - Preta - Gasolina - Automático 8 marchas
+5. Ford F-150 Lariat 2023 - R$ 349.000 - 75.400 km - Cinza - Gasolina - Automático 10 marchas
+6. Lamborghini Hurácan Técnica LP 640-2 2024 - R$ 4.000.000 - 500 km - Roxa - Gasolina - LDF 7 marchas
+7. Mercedes-Benz AMG GLE53 4Matic 2024/2025 - R$ 780.000 - 3.200 km - Branca - Gasolina - 9G-Tronic
+8. Mercedes-Benz AMG GT 63s E-Performance 4Door 2024 - R$ 1.500.000 - 1.800 km - Azul - Híbrido - AMG 9 marchas
+9. Mercedes-Benz GLB35 AMG 4Matic 2022 - R$ 330.000 - 20.800 km - Azul - Gasolina - 8G-DCT
+10. Mercedes-Benz S63 AMG E-Performance 4Matic+ 2024 - R$ 1.500.000 - 7.000 km - Cinza - Híbrido - 9G-Tronic
+11. Mini John Cooper Works-E 2025 - R$ 270.000 - 3.000 km - Branca - Elétrico - Automático
+12. Pontiac Solstice GXP 2009 - R$ 270.000 - 15.800 km - Vermelha - Gasolina - Manual 5 marchas
+13. Porsche 718 Cayman GT4 2021 - R$ 830.000 - 12.500 km - Vermelha - Gasolina - PDK 7 marchas
+14. Porsche 718 Cayman GT4 2021 - R$ 750.000 - 16.100 km - Preta - Gasolina - PDK 7 marchas
+15. Porsche 911 Targa 4 GTS 2022 - R$ 1.090.000 - 6.800 km - Cinza - Gasolina - PDK 8 marchas
+16. Porsche 911 Targa 4 GTS 2024 - R$ 1.250.000 - 800 km - Branca - Gasolina - PDK 8 marchas
+17. Porsche 911 Turbo S 2023 - R$ 1.450.000 - 1.500 km - Branca - Gasolina - PDK 8 marchas
+18. Porsche 911 Turbo S 2022/2023 - R$ 1.420.000 - 9.600 km - Vermelha - Gasolina - PDK 8 marchas
+19. Porsche Cayenne Coupé E-Hybrid 2024/2025 - R$ 820.000 - 4.800 km - Preta - Híbrido - Tiptronic S 8 marchas
+20. Porsche Cayenne Coupé E-Hybrid 2025/2026 - R$ 890.000 - 1.300 km - Preta - Híbrido - Tiptronic S 8 marchas
+(Os 4 carros restantes seguem o mesmo padrão de luxo - use placeholders semelhantes até termos todas as fotos)
+
+Contato oficial:
+- Endereço: Avenida 85, n.º 2675 - St. Marista - Goiânia - GO - CEP 74.160-010
+- Telefone: +55 (62) 99988-0208
+- Email: ed@allmotors.com.br
+
+Tecnologias obrigatórias:
+- Next.js 15 App Router + TypeScript + Tailwind
+- Framer Motion (para tudo cinematográfico)
+- @supabase/supabase-js (estoque em tempo real)
+- Shadcn/ui + Radix
+- Lucide React
+- Vercel AI SDK (para o agente consultivo)
+
+Crie a estrutura completa:
+- Hero cinematográfico premium
+- Catálogo completo com filtros
+- Página de detalhe do veículo
+- Agente IA flutuante
+- Seção de Potência Digital / Marketing
+- Visual Edit (painel simples para editar textos e banners)
+- Footer com contatos
+
+Depois de criar tudo, rode o projeto e responda exatamente: "PRONTO - All Motors Next.js criado com estoque real"
