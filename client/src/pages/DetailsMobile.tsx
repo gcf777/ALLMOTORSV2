@@ -12,6 +12,7 @@ const fadeUp = {
 
 const moneyToNumber = (price: string) => Number(price.replace(/[^\d]/g, ""));
 const featured = [...vehicles].sort((a, b) => moneyToNumber(b.price) - moneyToNumber(a.price)).slice(0, 3);
+const heroVehicle = vehicles.find((vehicle) => vehicle.id === "4303") ?? featured[0];
 
 const whatsappFor = (vehicle?: Vehicle) => {
   const text = vehicle
@@ -132,52 +133,65 @@ export const DetailsMobile = (): JSX.Element => {
 
   return (
     <main className="min-h-screen bg-[#0a0a0a] text-white selection:bg-red-500 selection:text-white" data-testid="page-all-motors">
-      <section className="relative isolate overflow-hidden border-b border-white/10">
-        <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_70%_15%,rgba(255,0,0,0.28),transparent_34%),linear-gradient(135deg,#050505_0%,#111_48%,#050505_100%)]" />
-        <div className="absolute inset-0 -z-10 opacity-20 [background-image:linear-gradient(rgba(255,255,255,.08)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.08)_1px,transparent_1px)] [background-size:64px_64px]" />
+      <section className="relative isolate min-h-screen overflow-hidden border-b border-red-500/20 bg-[#050505]">
+        <motion.img className="absolute inset-0 -z-20 h-full w-full object-cover object-center opacity-80" src={heroVehicle.images[0]} alt={heroVehicle.name} initial={{ scale: 1.08, y: 18 }} animate={{ scale: 1, y: -10 }} transition={{ duration: 7, ease: "easeOut" }} data-testid="img-hero-background" />
+        <motion.div className="pointer-events-none absolute bottom-0 right-0 top-24 -z-10 hidden w-[62%] lg:block" initial={{ opacity: 0, x: 80, scale: 1.04 }} animate={{ opacity: 1, x: 0, scale: 1 }} transition={{ duration: 1.4, ease: "easeOut" }}>
+          <img className="h-full w-full object-cover object-center opacity-95 [mask-image:linear-gradient(90deg,transparent_0%,black_20%,black_78%,transparent_100%)]" src={heroVehicle.images[1] ?? heroVehicle.images[0]} alt={heroVehicle.name} data-testid="img-hero-spotlight-car" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-black/35" />
+        </motion.div>
+        <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_74%_48%,rgba(255,0,0,0.28),transparent_32%),linear-gradient(90deg,rgba(0,0,0,0.99)_0%,rgba(0,0,0,0.92)_35%,rgba(20,0,0,0.36)_68%,rgba(0,0,0,0.78)_100%)]" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#050505] via-transparent to-black/75" />
+        <div className="absolute inset-0 -z-10 opacity-20 [background-image:linear-gradient(rgba(255,255,255,.08)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.08)_1px,transparent_1px)] [background-size:72px_72px]" />
+        <div className="absolute bottom-[-18rem] right-[-12rem] -z-10 h-[42rem] w-[42rem] rounded-full bg-red-600/25 blur-[140px]" />
         <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6" data-testid="nav-main">
-          <a href="#top" className="flex items-center gap-3" data-testid="link-home">
-            <div className="flex h-11 w-11 items-center justify-center rounded-full border border-red-500/40 bg-red-500/10 text-lg font-black text-red-500">AM</div>
+          <a href="#top" className="flex items-center gap-4" data-testid="link-home">
+            <div className="flex h-14 w-14 items-center justify-center rounded-full border border-red-500/70 bg-black/70 text-xl font-black text-red-500 shadow-[0_0_32px_rgba(255,0,0,0.42)]">AM</div>
             <div>
-              <p className="text-lg font-black uppercase tracking-[0.28em]">All Motors</p>
-              <p className="text-xs text-zinc-500">Luxury inventory</p>
+              <p className="bg-gradient-to-r from-white via-zinc-300 to-zinc-500 bg-clip-text text-xl font-black uppercase tracking-[0.34em] text-transparent">All Motors</p>
+              <p className="text-xs uppercase tracking-[0.24em] text-red-300">Desde 1988</p>
             </div>
           </a>
-          <div className="hidden items-center gap-6 text-sm text-zinc-300 md:flex">
-            <a href="#estoque" className="hover:text-white" data-testid="link-inventory">Estoque</a>
-            <a href="#consultoria" className="hover:text-white" data-testid="link-consulting">Consultoria</a>
-            <a href="#contato" className="hover:text-white" data-testid="link-contact">Contato</a>
+          <div className="hidden items-center gap-8 rounded-full border border-white/10 bg-black/35 px-6 py-3 text-sm text-zinc-200 backdrop-blur-md md:flex">
+            <a href="#estoque" className="transition hover:text-red-300" data-testid="link-inventory">Estoque</a>
+            <a href="#consultoria" className="transition hover:text-red-300" data-testid="link-consulting">Consultoria</a>
+            <a href="#contato" className="transition hover:text-red-300" data-testid="link-contact">Contato</a>
           </div>
-          <Button asChild className="bg-white text-black hover:bg-red-500 hover:text-white" data-testid="button-header-whatsapp"><a href={whatsappFor()} target="_blank" rel="noreferrer">WhatsApp</a></Button>
+          <Button asChild className="rounded-full bg-white px-6 text-black shadow-[0_0_26px_rgba(255,255,255,0.18)] hover:bg-red-600 hover:text-white" data-testid="button-header-whatsapp"><a href={whatsappFor()} target="_blank" rel="noreferrer">WhatsApp</a></Button>
         </nav>
-        <div id="top" className="mx-auto grid max-w-7xl items-center gap-12 px-6 pb-20 pt-12 lg:grid-cols-[0.9fr_1.1fr] lg:pb-28 lg:pt-20">
-          <motion.div initial="hidden" animate="visible" transition={{ staggerChildren: 0.12 }} className="max-w-2xl">
-            <motion.p variants={fadeUp} className="text-sm font-bold uppercase tracking-[0.42em] text-red-400" data-testid="text-hero-kicker">Estoque oficial atualizado</motion.p>
-            <motion.h1 variants={fadeUp} className="mt-5 text-5xl font-black tracking-tight text-white md:text-7xl" data-testid="text-hero-title">All Motors em uma experiência digital premium.</motion.h1>
-            <motion.p variants={fadeUp} className="mt-6 text-lg leading-8 text-zinc-300" data-testid="text-hero-description">Dados puxados do site atual da All Motors: catálogo, contatos, imagens públicas e links originais para acelerar a atualização do novo projeto.</motion.p>
-            <motion.div variants={fadeUp} className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Button asChild size="lg" className="bg-red-600 text-white shadow-lg shadow-red-950/50 hover:bg-red-500" data-testid="button-view-stock"><a href="#estoque">Ver estoque real <ChevronRight className="ml-2 h-4 w-4" /></a></Button>
-              <Button asChild size="lg" variant="outline" className="border-white/15 bg-transparent text-white hover:bg-white hover:text-black" data-testid="button-talk-consultant"><a href={whatsappFor()} target="_blank" rel="noreferrer">Falar com consultor</a></Button>
+        <div id="top" className="mx-auto flex max-w-7xl items-center px-6 pb-20 pt-16 lg:min-h-[calc(100vh-104px)] lg:pb-28 lg:pt-10">
+          <motion.div initial="hidden" animate="visible" transition={{ staggerChildren: 0.13 }} className="max-w-4xl">
+            <motion.div variants={fadeUp} className="inline-flex items-center gap-3 rounded-full border border-red-500/30 bg-red-500/10 px-5 py-2 text-xs font-bold uppercase tracking-[0.32em] text-red-200 shadow-[0_0_42px_rgba(255,0,0,0.18)]" data-testid="text-hero-kicker">
+              <span className="h-2 w-2 rounded-full bg-red-500 shadow-[0_0_18px_rgba(255,0,0,0.95)]" />
+              Desde 1988 • #SoNaAllMotors
             </motion.div>
-            <motion.div variants={fadeUp} className="mt-10 grid grid-cols-3 gap-3">
-              <Spec label="Veículos" value={`${vehicles.length}`} />
-              <Spec label="Marcas" value={`${brands.length}`} />
+            <motion.div variants={fadeUp} className="mt-10 flex items-center gap-5" data-testid="brand-hero-logo">
+              <div className="flex h-20 w-20 items-center justify-center rounded-full border border-red-500 bg-black/80 text-3xl font-black text-red-500 shadow-[0_0_45px_rgba(255,0,0,0.55)]">AM</div>
+              <div>
+                <p className="bg-gradient-to-r from-white via-zinc-200 to-zinc-600 bg-clip-text text-3xl font-black uppercase tracking-[0.42em] text-transparent md:text-5xl" data-testid="text-hero-brand">ALL MOTORS</p>
+                <p className="mt-2 text-sm uppercase tracking-[0.42em] text-zinc-400">Goiás • Premium Cars</p>
+              </div>
+            </motion.div>
+            <motion.h1 variants={fadeUp} className="mt-10 max-w-4xl text-5xl font-black uppercase leading-[0.92] tracking-[-0.06em] text-white md:text-7xl xl:text-8xl" data-testid="text-hero-title">A nova era do varejo de luxo digital</motion.h1>
+            <motion.p variants={fadeUp} className="mt-7 max-w-2xl text-lg font-medium leading-8 text-zinc-200 md:text-xl" data-testid="text-hero-description">Desde 1988 • Estoque Oficial de Veículos Premium em Goiás</motion.p>
+            <motion.div variants={fadeUp} className="mt-10 flex flex-col gap-4 sm:flex-row">
+              <Button asChild size="lg" className="h-14 rounded-full bg-red-600 px-8 text-sm font-black uppercase tracking-[0.18em] text-white shadow-[0_0_40px_rgba(255,0,0,0.45)] hover:bg-red-500" data-testid="button-view-stock"><a href="#estoque">Ver estoque real <ChevronRight className="ml-2 h-5 w-5" /></a></Button>
+              <Button asChild size="lg" variant="outline" className="h-14 rounded-full border-white/25 bg-black/35 px-8 text-sm font-black uppercase tracking-[0.16em] text-white backdrop-blur hover:bg-white hover:text-black" data-testid="button-talk-consultant"><a href={whatsappFor()} target="_blank" rel="noreferrer"><MessageCircle className="mr-2 h-5 w-5" /> Falar com consultor</a></Button>
+            </motion.div>
+            <motion.div variants={fadeUp} className="mt-12 grid max-w-3xl grid-cols-3 gap-3">
+              <Spec label="Estoque" value={`${vehicles.length} carros`} />
+              <Spec label="Destaque" value={heroVehicle.model} />
               <Spec label="Local" value="Goiânia" />
             </motion.div>
           </motion.div>
-          <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8 }} className="relative">
-            <div className="absolute -inset-6 rounded-[3rem] bg-red-600/20 blur-3xl" />
-            <div className="relative overflow-hidden rounded-[2.5rem] border border-white/10 bg-black shadow-2xl shadow-red-950/30">
-              <img className="h-[560px] w-full object-cover" src={featured[0].images[0]} alt={featured[0].name} data-testid="img-hero-vehicle" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/15 to-transparent" />
-              <div className="absolute bottom-0 left-0 right-0 p-8">
-                <p className="text-sm uppercase tracking-[0.32em] text-red-300" data-testid="text-featured-label">Destaque do estoque</p>
-                <h2 className="mt-2 text-4xl font-black" data-testid="text-featured-name">{featured[0].name}</h2>
-                <p className="mt-2 text-2xl font-black text-red-500" data-testid="text-featured-price">{featured[0].price}</p>
-              </div>
-            </div>
-          </motion.div>
         </div>
+        <motion.div className="pointer-events-none absolute bottom-10 right-8 hidden max-w-sm rounded-[2rem] border border-white/10 bg-black/45 p-5 backdrop-blur-md lg:block" initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.65, duration: 0.8 }} data-testid="card-hero-featured">
+          <p className="text-xs font-bold uppercase tracking-[0.32em] text-red-300">Spotlight All Motors</p>
+          <h2 className="mt-3 text-2xl font-black text-white" data-testid="text-featured-name">{heroVehicle.name}</h2>
+          <div className="mt-4 flex items-center justify-between gap-4 text-sm text-zinc-300">
+            <span data-testid="text-featured-price">{heroVehicle.price}</span>
+            <span data-testid="text-featured-year">{heroVehicle.year}</span>
+          </div>
+        </motion.div>
       </section>
 
       <section id="estoque" className="mx-auto max-w-7xl px-6 py-20">
