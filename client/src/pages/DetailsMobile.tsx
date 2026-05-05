@@ -3,18 +3,16 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Mail, MapPin, MessageCircle, Phone, Search, X } from "lucide-react";
 import { brands, contact, fuels, type Vehicle, vehicles } from "@/data/allMotors";
 
-/* ─── design tokens ─── */
-const T = {
-  black: "#000000",
-  white: "#FFFFFF",
-  red: "#FF0000",
-  steel: "#303030",
-  dim: "#1a1a1a",
-};
-
 const moneyToNumber = (price: string) => Number(price.replace(/[^\d]/g, ""));
 const heroVehicle = vehicles.find((v) => v.id === "4303") ?? vehicles[0];
-const topVehicles = [...vehicles].sort((a, b) => moneyToNumber(b.price) - moneyToNumber(a.price));
+
+/* Elegant SVG placeholder rendered inline as data URI — no external dependency */
+const PLACEHOLDER_SVG = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='500' viewBox='0 0 800 500'%3E%3Crect width='800' height='500' fill='%230d0d0d'/%3E%3Crect x='1' y='1' width='798' height='498' fill='none' stroke='%23303030' stroke-width='1'/%3E%3Ctext x='400' y='228' text-anchor='middle' font-family='system-ui,sans-serif' font-size='13' font-weight='700' letter-spacing='8' fill='%23FF0000' text-transform='uppercase'%3EAM%3C/text%3E%3Ctext x='400' y='260' text-anchor='middle' font-family='system-ui,sans-serif' font-size='9' font-weight='600' letter-spacing='5' fill='%23303030'%3EALL MOTORS%3C/text%3E%3C/svg%3E`;
+
+const onImgError = (e: React.SyntheticEvent<HTMLImageElement>) => {
+  const img = e.currentTarget;
+  if (img.src !== PLACEHOLDER_SVG) img.src = PLACEHOLDER_SVG;
+};
 
 const whatsappFor = (vehicle?: Vehicle) => {
   const text = vehicle
@@ -50,6 +48,7 @@ const VehicleCard = ({ vehicle, onOpen }: { vehicle: Vehicle; onOpen: (v: Vehicl
         src={vehicle.images[0]}
         alt={vehicle.name}
         loading="lazy"
+        onError={onImgError}
         data-testid={`img-vehicle-${vehicle.id}`}
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
@@ -111,6 +110,7 @@ const VehicleDialog = ({ vehicle, onClose }: { vehicle?: Vehicle; onClose: () =>
                     className="h-full w-full object-cover"
                     src={vehicle.images[activeImg]}
                     alt={vehicle.name}
+                    onError={onImgError}
                     data-testid="img-dialog-main"
                   />
                 </div>
@@ -123,7 +123,7 @@ const VehicleDialog = ({ vehicle, onClose }: { vehicle?: Vehicle; onClose: () =>
                       aria-label={`Foto ${i + 1}`}
                       data-testid={`img-dialog-thumb-${vehicle.id}-${i}`}
                     >
-                      <img className="h-full w-full object-cover" src={img} alt={`${vehicle.name} ${i + 1}`} />
+                      <img className="h-full w-full object-cover" src={img} alt={`${vehicle.name} ${i + 1}`} onError={onImgError} />
                     </button>
                   ))}
                 </div>
@@ -247,6 +247,7 @@ export const DetailsMobile = (): JSX.Element => {
           style={{ opacity: 0.45 }}
           initial={{ scale: 1.06 }} animate={{ scale: 1 }}
           transition={{ duration: 9, ease: "easeOut" }}
+          onError={onImgError}
           data-testid="img-hero-background"
         />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black via-black/80 to-black/20" />

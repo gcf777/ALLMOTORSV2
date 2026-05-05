@@ -1,0 +1,30 @@
+Objetivo: Refinar o design do site All Motors, corrigindo falhas técnicas de carregamento de imagens, removendo ruídos visuais de redes sociais e modernizando a exibição do estoque e da página inicial.
+
+1. Correção de Imagens e Fundo:
+
+Limpeza de Metadados: Remova qualquer imagem de fundo que contenha legendas, ícones de interface do Instagram ou textos sobrepostos. Se a imagem original não estiver limpa, substitua por uma textura minimalista em Obsidian Black (#000000) ou um gradiente sutil.
+
+Fallback de Imagens: Para as fotos dos carros no estoque (https://www.allmotors.com.br/estoque.php) que não estão carregando, implemente um "placeholder" elegante com a logo da All Motors em cinza escuro ou uma silhueta de carro de luxo, evitando espaços vazios ou ícones de erro.
+
+2. Redesenho da Home (Fim do estilo PowerPoint):
+
+Hero Section Cinemática: Em vez do slideshow com transições lentas tipo PowerPoint, utilize uma única imagem de altíssimo impacto (Hero Image) ou um vídeo em loop em câmera lenta (slow-mo) de um dos carros de elite.
+
+Transições Modernas: Se houver necessidade de alternar fotos, use transições de "fade" suave ou um scroll vertical elegante.
+
+Tipografia sobre Imagem: O texto sobre as fotos deve usar a fonte com letter-spacing: 0.091em em Polar White, sem sombras ou caixas de texto grosseiras.
+
+3. Identidade Visual (Logo):
+
+Posicionamento da Logo: Insira a logo correta da marca no canto superior esquerdo do header (fixo/sticky). A logo deve ser aplicada em versão monocromática (totalmente branca ou prata) para manter o padrão "Elite".
+
+Favicon: Certifique-se de que a logo também seja aplicada como favicon do site.
+
+4. Vitrine de Estoque (Performance):
+
+Grid Minimalista: Organize os carros em um grid de 2 ou 3 colunas. As fotos devem ter proporção uniforme (ex: 16:9) e border-radius: 0px.
+
+Efeito Hover: Ao passar o mouse sobre um carro, a imagem deve ter um zoom sutil ou uma leve alteração de brilho, revelando o preço em Rosso Corsa (#FF0000).
+
+Instrução Técnica para o Replit:
+"Analise o código de carregamento de mídia e certifique-se de que todas as URLs de imagem extraídas do estoque.php sejam validadas. Se o link retornar 404, não exiba o card ou use a imagem padrão da marca. Priorize o carregamento 'lazy load' para as fotos do estoque para garantir que o site continue rápido."
