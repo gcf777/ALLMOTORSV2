@@ -1,0 +1,42 @@
+Para transformar o site da All Motors em uma experiência de "elite" e minimalista no Replit, precisamos de um prompt estruturado que combine a identidade da marca com o rigor técnico do design system da Ferrari que você enviou.
+
+Abaixo está o prompt otimizado para você copiar e colar no Replit Agent:
+
+🏎️ Prompt para Replit: All Motors "Elite Edition"
+Contexto:
+Redesenhe o site da All Motors (atualmente em www.allmotors.com.br) utilizando uma estética de luxo inspirada no design system da Ferrari. O objetivo é um visual minimalista, "high-performance" e exclusivo.
+
+Diretrizes de Design (Estilo Ferrari):
+
+Paleta de Cores: Estritamente acromática. Use Obsidian Black (#000000) para fundos e Polar White (#ffffff) para textos principais. Use Rosso Corsa (#FF0000) exclusivamente para detalhes sutis: sublinhados de links ativos, indicadores de progresso e CTAs principais.
+
+Tipografia: Use uma fonte Sans-Serif (como Inter ou Helvetica) com espaçamento entre letras (letter-spacing) largo (ex: 0.083em para menus e 0.091em para títulos). Tudo deve parecer "espaçado" e deliberado.
+
+Formas: Border-radius estritamente em 0px. Nada de bordas arredondadas. Use linhas finas (1px Steel Gray #303030) para divisores.
+
+Imagens: Remova todas as fotos que pareçam "prints" de rede social ou que contenham legendas e textos de fundo do Instagram. As imagens de carros devem ser tratadas como arte: grandes, bordas secas, e preferencialmente em fundo escuro ou estúdio.
+
+Funcionalidades e Correções Técnicas:
+
+Sincronização de Estoque: Utilize como referência de dados a URL https://www.allmotors.com.br/estoque.php. O layout do estoque deve ser uma grade (grid) minimalista. Cada card de carro deve mostrar apenas: Marca/Modelo, Ano, Preço (em Polar White) e um pequeno indicador em Rosso Corsa.
+
+Limpeza Visual: Corrija os links de imagens quebradas. Substitua fotos de baixa qualidade por placeholders de alta resolução ou imagens extraídas diretamente do banco de dados, garantindo que não haja sobreposição de textos de redes sociais.
+
+Seção Hero: Crie um impacto imediato com um vídeo ou imagem em tela cheia (full-bleed) de um carro de luxo em ambiente escuro, com o título "ALL MOTORS" em tipografia wide e um botão de ação transparente com bordas retas.
+
+Navegação: Menu "Ghost" (transparente), texto branco, com efeito de hover que revela uma linha fina vermelha (#FF0000) na base.
+
+Estrutura de Arquivos:
+
+Crie uma estrutura React (ou HTML/Tailwind) limpa.
+
+Centralize os tokens de design (cores e espaçamentos) no arquivo CSS principal para garantir consistência.
+
+Implemente uma função de "fetch" ou simulação de dados que organize os carros vindos do link de estoque fornecido.
+
+Dicas para obter o melhor resultado no Replit:
+O Logo: Como você mencionou a logo atual, se você tiver o arquivo .svg ou .png transparente, faça o upload no Replit e diga ao agente: "Use o arquivo logo.png no header, mas certifique-se de que ele esteja em versão branca (monocromática) para combinar com o design."
+
+As Fotos do Instagram: O problema das legendas ocorre porque o site antigo provavelmente puxa o "embed" do Instagram. Peça ao Replit para: "Não usar embeds diretos do Instagram que tragam metadados; use apenas a URL da imagem limpa ou permita o upload manual de fotos de estúdio."
+
+Referência Visual: Se o Replit permitir, anexe a imagem do guia da Ferrari que você me enviou como "Style Reference" para o agente ler os tokens de cores diretamente.
